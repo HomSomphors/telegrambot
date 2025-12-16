@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head th:replace="~{base ::head}"></head>
+
+<body>
+	<!-- Navbar Start -->
+	<div th:replace="~{base  :: navbar}"></div>
+	<!-- Navbar End -->
+
+
+	<!-- Page Header Start -->
+	<div th:replace="~{base ::header(text='Booked Success')}"></div>
+	<!-- Page Header End -->
+
+
+	<!-- success Start -->
+	<div class="container-fluid py-5">
+		<div class="container">
+			<div class="section-title text-center mb-4">
+				<h2 class="display-5 text-primary">Booking Successful</h2>
+				<p class="lead">Here are the details of your reservation</p>
+			</div>
+
+			<div class="row justify-content-center">
+				<div class="col-lg-6">
+
+					<!-- Detail Card -->
+					<div class="card shadow-lg rounded-3 border-0">
+						<div class="card-header bg-primary text-white text-center py-3">
+							<h4 class="mb-0">Reservation Details</h4>
+						</div>
+
+						<div class="card-body p-4">
+
+							<table class="table table-bordered">
+								<tbody>
+									<tr>
+										<th class="bg-light" width="40%">ID</th>
+										<td th:text="${booked.id}"></td>
+									</tr>
+									<tr>
+										<th class="bg-light">Name</th>
+										<td th:text="${booked.name}"></td>
+									</tr>
+									<tr>
+										<th class="bg-light">Phone</th>
+										<td th:text="${booked.phoneNumber}"></td>
+									</tr>
+									<tr>
+										<th class="bg-light">Email</th>
+										<td th:text="${booked.email}"></td>
+									</tr>
+									<tr>
+										<th class="bg-light">Date</th>
+										<td th:text="${booked.date}"></td>
+									</tr>
+									<tr>
+										<th class="bg-light">Time</th>
+										<td th:text="${booked.time}"></td>
+									</tr>
+									<tr>
+										<th class="bg-light">Persons</th>
+										<td th:text="${booked.person}"></td>
+									</tr>
+								</tbody>
+							</table>
+
+							<div class="text-center mt-4">
+								<a href="/" class="btn btn-primary px-4 py-2 me-2">Home</a>
+								<a href="/reservation" class="btn btn-outline-primary px-4 py-2">Book Again</a>
+							</div>
+						</div>
+					</div>
+					<!-- End Detail Card -->
+
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- success End -->
+
+
+	<!-- Footer Start -->
+	<div th:replace="~{base ::footer}"></div>
+	<!-- Footer End -->
+
+	<div th:replace="~{base :: script}"></div>
+</body>
+
+</html>

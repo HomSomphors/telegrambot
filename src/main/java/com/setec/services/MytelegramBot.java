@@ -1,0 +1,30 @@
+package com.setec.services;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+import com.pengrad.telegrambot.TelegramBot;
+import com.pengrad.telegrambot.response.SendResponse;
+
+import lombok.Data;
+
+@Service
+@Data
+public class MytelegramBot {
+	
+	@Value("${token}")
+	private String token;
+	@Value("${chat_id}")
+	private long chat_id;
+	
+	private TelegramBot bot;
+	
+	public SendResponse SendMessage(String text) {
+		if(bot==null)
+			bot = new TelegramBot(token);
+		SendResponse message 
+		= bot.execute(new com.pengrad.telegrambot.request.SendMessage(chat_id, text));
+		
+		return message;
+	}
+}
